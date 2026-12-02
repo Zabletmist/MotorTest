@@ -4,14 +4,14 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 android {
-    namespace = "com.motortest.app"
+    namespace = "com.zabletmist.motortest"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.motortest.app"
+        applicationId = "com.zabletmist.motortest"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "0.2"
     }
     buildFeatures { compose = true }
     compileOptions {

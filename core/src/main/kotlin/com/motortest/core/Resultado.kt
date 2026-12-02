@@ -20,7 +20,7 @@ enum class Resultado(
     VIBRA(requiereDetener = true),
     POCA_FUERZA,
     POCA_VELOCIDAD,
-    RUIDO,
+    RUIDO(requiereDetener = true),
 
     /** Calentamiento o consumo excesivo. Aviso de seguridad (resumen del proyecto, sección 7). */
     CALIENTA(requiereDetener = true),

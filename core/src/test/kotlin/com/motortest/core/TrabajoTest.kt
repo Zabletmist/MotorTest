@@ -73,9 +73,9 @@ class TrabajoTest {
     }
 
     @Test
-    fun `los resultados que piden detener la prueba son VIBRA y CALIENTA`() {
+    fun `los resultados que piden detener la prueba son VIBRA, RUIDO y CALIENTA`() {
         assertEquals(
-            setOf(Resultado.VIBRA, Resultado.CALIENTA),
+            setOf(Resultado.VIBRA, Resultado.RUIDO, Resultado.CALIENTA),
             Resultado.entries.filter { it.requiereDetener }.toSet(),
         )
     }
