@@ -4,8 +4,22 @@ App Android para ayudar a encontrar la combinación correcta de cables entre un 
 
 El mecánico prueba combinaciones una a una; la app propone la siguiente sin repetir, registra qué pasó y guarda la combinación que funcionó. Todo funciona sin internet.
 
-> [!WARNING]
-> **Seguridad.** Una combinación incorrecta puede dañar la controladora o el motor. Probar con precauciones eléctricas, vigilando corriente, calentamiento y comportamiento del motor. Ante vibración fuerte, consumo anormal o calentamiento, detener la prueba y desconectar.
+## Versión 0.2.1
+
+- Crear trabajos sin introducir un nombre ni conocer el modelo del equipo.
+- Guardar, de forma opcional, datos identificativos del motor y de la controladora.
+- Confirmar cada intento mostrando la combinación probada, el resultado y la siguiente combinación antes de continuar.
+- Deshacer el último registro, con confirmación, si se seleccionó un resultado por error.
+- Mostrar el avance de combinaciones únicas probadas sobre 36.
+- Bloquear nuevas pruebas después de vibración, ruido anormal o calentamiento hasta confirmar que se revisó la causa.
+- Interfaz reorganizada para distinguir mejor la seguridad, la combinación actual, las acciones y el historial.
+- Los trabajos creados con la versión 0.2.0 conservan sus datos; los campos nuevos se cargan vacíos cuando no existen.
+
+## Seguridad
+
+> **Importante.** Desconecta la alimentación antes de cambiar cualquier cable. Sujeta el motor y mantén las manos alejadas de las partes móviles. Ante vibración fuerte, calentamiento o ruido anormal, detén la prueba y desconecta. No continúes hasta revisar la causa.
+
+Una combinación incorrecta puede dañar la controladora o el motor. Vigila también el consumo y el comportamiento del motor durante cada prueba.
 
 ## Cómo se conecta: 6 cables, 36 combinaciones
 
@@ -14,15 +28,14 @@ El mecánico prueba combinaciones una a una; la app propone la siguiente sin rep
 | Fases del motor | 3 gruesos | 6 |
 | Sensores Hall | 3 finos | 6 |
 
-6 × 6 = **36 combinaciones**. El código identifica los cables por posición (A, B, C); la interfaz los muestra con su color.
+6 × 6 = **36 combinaciones**. El código identifica los cables por posición (A, B, C); no presupone colores.
 
 ### Orden en que se proponen
 
 1. Las **favoritas** (combinaciones que el mecánico ya conoce), primero.
 2. El **barrido**: con los Hall fijos se prueban los 6 órdenes de fases; si ninguno sirve, se cambia el orden de los Hall y se repite.
 
-> [!NOTE]
-> Este orden es una hipótesis. Cada trabajo guardado permite comprobar si las primeras 6 pruebas resuelven la mayoría de los casos o si conviene barrer las 36.
+> Este orden es una hipótesis que debe validarse con pruebas reales. El registro de trabajos permite evaluar si conviene modificarlo.
 
 ## Estructura
 
@@ -43,24 +56,20 @@ app/    Android (Jetpack Compose). Interfaz y acceso al almacenamiento.
 | `Trabajo.kt` | Una reparación: intentos registrados. Impide repetir y cerrar dos veces. |
 | `Planificador.kt` | Decide la siguiente combinación (favoritas, luego barrido). |
 
-## Pruebas y compuerta de calidad
+## Pruebas y compilación
 
 ```bash
-gradle :core:test
+gradle test --continue
+gradle :app:assembleDebug
 ```
 
-El flujo de GitHub (`.github/workflows/build.yml`) ejecuta primero las pruebas de `core`. **Si una falla, no se compila el APK.** Los informes se suben como artefacto `informe-pruebas` cuando algo falla.
-
-## Hoja de ruta
-
-- [x] Etapa 1: lógica pura (`core`), pruebas y compuerta en GitHub
-- [ ] Etapa 2: guardado local (trabajos, intentos y favoritas, sin internet)
-- [ ] Etapa 3: pantallas (nuevo trabajo, prueba, resultado, historial, favoritas)
-- [ ] Etapa 4: pulido (tema visual, iconos, documentación)
+El flujo de GitHub Actions ejecuta primero todas las tareas de pruebas (`gradle test --continue`). Si cualquier prueba falla, el trabajo de compilación queda bloqueado. Solo cuando todas pasan se compila el APK de depuración y se publica como artefacto descargable. También se ejecuta en `pull_request`.
 
 ## Compatibilidad
 
-`minSdk 24` (Android 7.0 en adelante).
+- `minSdk 24` (Android 7.0 en adelante).
+- `applicationId`: `com.zabletmist.motortest`.
+- Datos guardados localmente mediante SharedPreferences; no requiere internet.
 
 ## Convenciones
 

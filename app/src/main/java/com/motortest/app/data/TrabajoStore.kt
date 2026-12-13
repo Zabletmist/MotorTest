@@ -14,7 +14,10 @@ data class IntentoGuardado(
 
 data class TrabajoGuardado(
     val id: String = UUID.randomUUID().toString(),
-    val nombre: String,
+    /** Nombre personalizado opcional; vacío en trabajos creados sin nombre. */
+    val nombre: String = "",
+    val motor: String = "",
+    val controladora: String = "",
     val creado: Long = System.currentTimeMillis(),
     val intentos: List<IntentoGuardado> = emptyList(),
 )
@@ -45,7 +48,10 @@ class TrabajoStore(context: Context) {
                     add(
                         TrabajoGuardado(
                             id = item.getString("id"),
-                            nombre = item.getString("nombre"),
+                            // Los campos nuevos son opcionales para conservar los datos 0.2.0.
+                            nombre = item.optString("nombre"),
+                            motor = item.optString("motor"),
+                            controladora = item.optString("controladora"),
                             creado = item.optLong("creado", 0L),
                             intentos = intentos,
                         ),
@@ -71,6 +77,8 @@ class TrabajoStore(context: Context) {
                 JSONObject()
                     .put("id", trabajo.id)
                     .put("nombre", trabajo.nombre)
+                    .put("motor", trabajo.motor)
+                    .put("controladora", trabajo.controladora)
                     .put("creado", trabajo.creado)
                     .put("intentos", intentos),
             )
